@@ -345,14 +345,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-xs font-bold text-brand-600 uppercase tracking-widest mb-2">Profil Perusahaan</h2>
-                <p class="text-3xl md:text-4xl font-extrabold text-gray-900">Mengenal Lebih Dekat PD Mujur Jaya</p>
+                <p id="companyProfileName" class="text-3xl md:text-4xl font-extrabold text-gray-900">Mengenal Lebih Dekat PD Mujur Jaya</p>
                 <div class="w-16 h-1 bg-brand-500 mx-auto mt-4 rounded-full"></div>
             </div>
 
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="space-y-6">
-                    <h3 class="text-2xl font-bold text-gray-900">Produsen Bihun Sagu dengan Standar Higienis Modern</h3>
-                    <p class="text-gray-600 leading-relaxed">
+                    <h3 id="companyProfileTitle" class="text-2xl font-bold text-gray-900">Produsen Bihun Sagu dengan Standar Higienis Modern</h3>
+                    <p id="companyProfileDescription" class="text-gray-600 leading-relaxed">
                         **PD Mujur Jaya** didirikan dengan komitmen menyajikan olahan bahan pangan bihun olahan terbaik, aman, dan kaya nutrisi bagi masyarakat Indonesia. Menggunakan teknologi mesin otomatis modern tanpa sentuhan tangan manusia pada proses pengeringan utama, produk kami menjamin kebersihan kelas tinggi.
                     </p>
                     <p class="text-gray-600 leading-relaxed">
@@ -391,14 +391,14 @@
                     <div class="space-y-6">
                         <div>
                             <h4 class="font-bold text-amberbrand-400 text-sm uppercase tracking-wider mb-1">Visi</h4>
-                            <p class="text-brand-50 text-sm sm:text-base leading-relaxed">
+                            <p id="companyVision" class="text-brand-50 text-sm sm:text-base leading-relaxed">
                                 Menjadi produsen bihun terdepan di Indonesia yang dikenal dengan inovasi kualitas prima, keamanan pangan, dan distribusi terlengkap.
                             </p>
                         </div>
                         <hr class="border-brand-500/50">
                         <div>
                             <h4 class="font-bold text-amberbrand-400 text-sm uppercase tracking-wider mb-2">Misi</h4>
-                            <ul class="space-y-2 text-brand-50 text-sm leading-relaxed">
+                            <ul id="companyMission" class="space-y-2 text-brand-50 text-sm leading-relaxed">
                                 <li class="flex items-start gap-2">
                                     <i class="fa-solid fa-circle-check text-amberbrand-400 mt-1 flex-shrink-0"></i>
                                     <span>Menggunakan tepung sagu sebagai satu-satunya bahan baku bihun.</span>
@@ -566,20 +566,20 @@
                             <h4 class="text-md font-bold text-gray-900 mb-3 flex items-center gap-2">
                                 <i class="fa-solid fa-box-open text-brand-600"></i> Pilihan Produk
                             </h4>
-                            <div class="grid sm:grid-cols-3 gap-3">
-                                <div class="sm:col-span-2">
-                                    <select id="productSelect" onchange="calculateTotal()" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm bg-white font-medium">
-                                        <option value="Bihun Sagu (5 pcs/pack)" data-price="28000">Bihun Sagu (5 pcs/pack) - Rp 28.000</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <div class="flex items-center border border-gray-300 rounded-xl bg-white overflow-hidden">
-                                        <button type="button" onclick="adjustQty(-1)" class="px-3 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold transition-colors">-</button>
-                                        <input type="number" id="productQty" value="1" min="1" onchange="calculateTotal()" onkeyup="calculateTotal()" class="w-full text-center py-3 text-sm font-bold text-gray-900 focus:outline-none">
-                                        <button type="button" onclick="adjustQty(1)" class="px-3 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold transition-colors">+</button>
+                            <div id="orderProductList" class="space-y-3">
+                                <div class="order-product-row flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white p-3" data-code="BIHUN-SAGU-5PCS" data-product-name="Bihun Sagu (5 pcs/pack)" data-price="28000">
+                                    <div class="min-w-0">
+                                        <p class="product-order-name truncate text-sm font-semibold text-gray-900">Bihun Sagu (5 pcs/pack)</p>
+                                        <p class="product-order-price mt-1 text-xs text-gray-500">Rp 28.000 / pack</p>
+                                    </div>
+                                    <div class="flex shrink-0 items-center overflow-hidden rounded-lg border border-gray-300">
+                                        <button type="button" onclick="adjustQty(-1, this)" aria-label="Kurangi jumlah produk" class="px-3 py-2 text-gray-700 hover:bg-gray-100">−</button>
+                                        <input type="number" class="order-product-qty w-14 border-x border-gray-300 py-2 text-center text-sm font-semibold text-gray-900 outline-none" value="1" min="0" max="10000" step="1" aria-label="Jumlah Bihun Sagu">
+                                        <button type="button" onclick="adjustQty(1, this)" aria-label="Tambah jumlah produk" class="px-3 py-2 text-gray-700 hover:bg-gray-100">+</button>
                                     </div>
                                 </div>
                             </div>
+                            <p class="mt-2 text-xs text-gray-500">Atur jumlah setiap produk. Isi 0 jika produk tidak dipesan.</p>
                         </div>
 
                         <!-- Opsi Pembayaran & Ekspedisi -->
@@ -622,16 +622,16 @@
 
                     <div class="space-y-4 text-sm">
                         <div class="flex justify-between py-2 border-b border-gray-800">
-                            <span class="text-gray-400">Produk Dipilih:</span>
-                            <span id="summaryProductName" class="font-semibold text-right text-amberbrand-400">Bihun Sagu (5 pcs/pack)</span>
+                            <span class="text-gray-400">Isi Keranjang:</span>
+                            <span id="summaryProductName" class="whitespace-pre-line text-right font-semibold text-amberbrand-400">Bihun Sagu (5 pcs/pack) × 1</span>
                         </div>
                         <div class="flex justify-between py-2 border-b border-gray-800">
-                            <span class="text-gray-400">Harga Satuan:</span>
-                            <span id="summaryUnitPrice" class="font-semibold">Rp 28.000</span>
+                            <span class="text-gray-400">Jenis Produk:</span>
+                            <span id="summaryUnitPrice" class="font-semibold">1 jenis</span>
                         </div>
                         <div class="flex justify-between py-2 border-b border-gray-800">
-                            <span class="text-gray-400">Jumlah (Qty):</span>
-                            <span id="summaryQty" class="font-semibold">1 Pack</span>
+                            <span class="text-gray-400">Total Jumlah:</span>
+                            <span id="summaryQty" class="font-semibold">1 pack</span>
                         </div>
                         <div class="flex justify-between py-2 border-b border-gray-800">
                             <span class="text-gray-400">Estimasi Ongkir:</span>
@@ -672,7 +672,7 @@
                 <div class="w-16 h-1 bg-amberbrand-400 mx-auto mt-4 rounded-full"></div>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div id="advantages-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Advantage 1 -->
                 <div class="bg-brand-800/60 p-8 rounded-3xl border border-brand-700 hover:border-brand-500 transition-all hover:-translate-y-1">
                     <div class="w-14 h-14 bg-amberbrand-500/20 text-amberbrand-400 rounded-2xl flex items-center justify-center text-2xl font-bold mb-6">
@@ -718,7 +718,7 @@
                 <div class="w-16 h-1 bg-brand-500 mx-auto mt-4 rounded-full"></div>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
+            <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8">
                 <!-- Testimonial 1 -->
                 <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between">
                     <div>
@@ -804,7 +804,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-gray-900 text-sm">Lokasi Industri / Pabrik</h4>
-                                <a href="https://maps.app.goo.gl/xpge5v4N4VU7Yfh86" target="_blank" rel="noopener noreferrer" class="text-gray-600 text-sm mt-1 inline-block hover:text-brand-600 transition-colors">Lihat titik lokasi PD Mujur Jaya di Google Maps</a>
+                                <a id="companyAddress" href="https://maps.app.goo.gl/xpge5v4N4VU7Yfh86" target="_blank" rel="noopener noreferrer" class="text-gray-600 text-sm mt-1 inline-block hover:text-brand-600 transition-colors">Lihat titik lokasi PD Mujur Jaya di Google Maps</a>
                             </div>
                         </div>
 
@@ -814,7 +814,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-gray-900 text-sm">Customer Support / Order WA</h4>
-                                <p class="text-gray-600 text-sm mt-1">082118077079</p>
+                                <p id="companyPhone" class="text-gray-600 text-sm mt-1">082118077079</p>
                             </div>
                         </div>
 
@@ -824,22 +824,32 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-gray-900 text-sm">Email Kerjasama</h4>
-                                <a href="mailto:mujurjayasohun@gmail.com" class="text-gray-600 text-sm mt-1 inline-block hover:text-brand-600 transition-colors">mujurjayasohun@gmail.com</a>
+                                <a id="companyEmail" href="mailto:mujurjayasohun@gmail.com" class="text-gray-600 text-sm mt-1 inline-block hover:text-brand-600 transition-colors">mujurjayasohun@gmail.com</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Peta Lokasi -->
-                <iframe
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=109.2404%2C-7.6173%2C109.2724%2C-7.5973&amp;layer=mapnik&amp;marker=-7.6073444%2C109.2564103"
-                    title="Peta lokasi PD Mujur Jaya"
-                    class="w-full h-80 rounded-3xl border border-gray-200 shadow-inner"
-                    style="border: 0;"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    allowfullscreen>
-                </iframe>
+                <div class="relative">
+                    <iframe
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=109.2404%2C-7.6173%2C109.2724%2C-7.5973&amp;layer=mapnik&amp;marker=-7.6073444%2C109.2564103"
+                        title="Peta lokasi PD Mujur Jaya"
+                        class="h-80 w-full rounded-3xl border border-gray-200 shadow-inner"
+                        style="border: 0;"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                    <a
+                        href="https://maps.app.goo.gl/xpge5v4N4VU7Yfh86"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Buka lokasi PD Mujur Jaya di Google Maps"
+                        class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-xl bg-white/95 px-4 py-2.5 text-sm font-semibold text-gray-800 shadow-lg transition hover:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/30">
+                        Buka Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
 
             </div>
         </div>
@@ -890,7 +900,7 @@
     <!-- INTERACTIVE JAVASCRIPT -->
     <script>
         // Target WhatsApp Number (Format: Country Code without +)
-        const WHATSAPP_NUMBER = "6282118077079";
+        let WHATSAPP_NUMBER = "6282118077079";
 
         // Toggle Mobile Menu Navigation
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -914,108 +924,393 @@
             });
         });
 
+        function getSelectedOrderItems() {
+            return Array.from(document.querySelectorAll('#orderProductList .order-product-row'))
+                .map(row => {
+                    const quantity = parseInt(row.querySelector('.order-product-qty').value, 10);
+                    return {
+                        productCode: row.dataset.code,
+                        productName: row.dataset.productName,
+                        unitPrice: Number(row.dataset.price),
+                        quantity: Number.isInteger(quantity) ? quantity : 0
+                    };
+                })
+                .filter(item => item.quantity > 0);
+        }
+
+        function renderOrderProducts(products) {
+            const list = document.getElementById('orderProductList');
+            list.replaceChildren();
+            products.forEach((product, index) => {
+                const row = document.createElement('div');
+                row.className = 'order-product-row flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white p-3';
+                row.dataset.code = product.kode;
+                row.dataset.productName = product.nama;
+                row.dataset.price = String(Number(product.harga));
+
+                const details = document.createElement('div');
+                details.className = 'min-w-0';
+                addTextElement(details, 'p', 'product-order-name truncate text-sm font-semibold text-gray-900', product.nama);
+                const price = new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    maximumFractionDigits: 0
+                }).format(Number(product.harga));
+                addTextElement(details, 'p', 'product-order-price mt-1 text-xs text-gray-500', `${price} / pack`);
+
+                const controls = document.createElement('div');
+                controls.className = 'flex shrink-0 items-center overflow-hidden rounded-lg border border-gray-300';
+                const decrease = addTextElement(controls, 'button', 'px-3 py-2 text-gray-700 hover:bg-gray-100', '−');
+                decrease.type = 'button';
+                decrease.setAttribute('aria-label', `Kurangi jumlah ${product.nama}`);
+                decrease.addEventListener('click', () => adjustQty(-1, decrease));
+
+                const quantity = document.createElement('input');
+                quantity.type = 'number';
+                quantity.className = 'order-product-qty w-14 border-x border-gray-300 py-2 text-center text-sm font-semibold text-gray-900 outline-none';
+                quantity.value = index === 0 ? '1' : '0';
+                quantity.min = '0';
+                quantity.max = '10000';
+                quantity.step = '1';
+                quantity.setAttribute('aria-label', `Jumlah ${product.nama}`);
+                quantity.addEventListener('input', calculateTotal);
+                controls.appendChild(quantity);
+
+                const increase = addTextElement(controls, 'button', 'px-3 py-2 text-gray-700 hover:bg-gray-100', '+');
+                increase.type = 'button';
+                increase.setAttribute('aria-label', `Tambah jumlah ${product.nama}`);
+                increase.addEventListener('click', () => adjustQty(1, increase));
+
+                row.append(details, controls);
+                list.appendChild(row);
+            });
+            calculateTotal();
+        }
+
         // Select Product From Catalog to Order System
         function selectProductToOrder(productName) {
-            const selectEl = document.getElementById('productSelect');
-            for (let i = 0; i < selectEl.options.length; i++) {
-                if (selectEl.options[i].value === productName) {
-                    selectEl.selectedIndex = i;
-                    break;
-                }
+            const row = Array.from(document.querySelectorAll('#orderProductList .order-product-row'))
+                .find(item => item.dataset.productName === productName);
+            if (row) {
+                const quantity = row.querySelector('.order-product-qty');
+                quantity.value = Math.max(1, parseInt(quantity.value, 10) || 0);
             }
-            document.getElementById('productQty').value = 1;
             calculateTotal();
-            
+
             // Smooth Scroll to Pemesanan
             document.getElementById('pemesanan').scrollIntoView({ behavior: 'smooth' });
         }
 
         // Adjust Quantity with + and - Buttons
-        function adjustQty(change) {
-            const qtyInput = document.getElementById('productQty');
-            let currentVal = parseInt(qtyInput.value) || 1;
-            currentVal += change;
-            if (currentVal < 1) currentVal = 1;
-            qtyInput.value = currentVal;
+        function adjustQty(change, button) {
+            const qtyInput = button.closest('.order-product-row').querySelector('.order-product-qty');
+            const currentVal = parseInt(qtyInput.value, 10) || 0;
+            const nextVal = Math.max(0, Math.min(10000, currentVal + change));
+            qtyInput.value = nextVal;
             calculateTotal();
         }
 
-        // Calculate Total Price Dynamic Updates
         function calculateTotal() {
-            const selectEl = document.getElementById('productSelect');
-            const selectedOption = selectEl.options[selectEl.selectedIndex];
-            const price = parseInt(selectedOption.getAttribute('data-price')) || 0;
-            const qtyInput = document.getElementById('productQty');
-            let qty = parseInt(qtyInput.value) || 1;
+            const items = getSelectedOrderItems();
+            const total = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+            const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
+            const itemSummary = items.length
+                ? items.map(item => `${item.productName} × ${item.quantity}`).join('\n')
+                : 'Belum ada produk dipilih';
+            const formattedTotal = new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                maximumFractionDigits: 0
+            }).format(total);
 
-            if (qty < 1) qty = 1;
-
-            const total = price * qty;
-
-            // Format Currency IDR
-            const formattedUnitPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
-            const formattedTotal = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(total);
-
-            // Update Order Summary Panel
-            document.getElementById('summaryProductName').textContent = selectedOption.value;
-            document.getElementById('summaryUnitPrice').textContent = formattedUnitPrice;
-            document.getElementById('summaryQty').textContent = `${qty} Pack (${qty * 5} pcs)`;
+            document.getElementById('summaryProductName').textContent = itemSummary;
+            document.getElementById('summaryUnitPrice').textContent = `${items.length} jenis`;
+            document.getElementById('summaryQty').textContent = `${totalQuantity} pack`;
             document.getElementById('summaryTotalPrice').textContent = formattedTotal;
         }
 
         function updateBuyerTypeNote() {
-            // Optional callback for buyer category switch
             calculateTotal();
         }
 
-        // Submit Order and Construct WhatsApp URL
-        function submitOrder(e) {
+        // Save all selected products as one order.
+        async function submitOrder(e) {
             e.preventDefault();
+
+            const items = getSelectedOrderItems();
+            if (!items.length) {
+                alert('Pilih jumlah minimal satu produk untuk dipesan.');
+                return;
+            }
 
             const fullName = document.getElementById('fullName').value.trim();
             const phone = document.getElementById('phone').value.trim();
-            const email = document.getElementById('email').value.trim() || "-";
+            const email = document.getElementById('email').value.trim();
             const address = document.getElementById('address').value.trim();
-            
             const buyerType = document.querySelector('input[name="buyerType"]:checked').value;
-            
-            const selectEl = document.getElementById('productSelect');
-            const productName = selectEl.value;
-            const price = parseInt(selectEl.options[selectEl.selectedIndex].getAttribute('data-price'));
-            const qty = document.getElementById('productQty').value;
-            
             const paymentMethod = document.getElementById('paymentMethod').value;
             const shippingMethod = document.getElementById('shippingMethod').value;
-            const notes = document.getElementById('notes').value.trim() || "-";
+            const notes = document.getElementById('notes').value.trim();
+            const submitButton = e.currentTarget.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.innerHTML;
+            const whatsappTab = window.open('about:blank', '_blank');
+            if (whatsappTab) {
+                whatsappTab.opener = null;
+            }
 
-            const totalPriceFormatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price * qty);
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xl"></i><span>Menyimpan pesanan...</span>';
 
-            // Build WhatsApp Message Text
-            let message = `*PESANAN BARU VIA WEBSITE PD MUJUR JAYA*\n`;
-            message += `--------------------------------------\n`;
-            message += `*Kategori Pembeli:* ${buyerType}\n`;
-            message += `*Nama Pemesan:* ${fullName}\n`;
-            message += `*No. HP/WA:* ${phone}\n`;
-            message += `*Email:* ${email}\n`;
-            message += `*Alamat Pengiriman:* ${address}\n`;
-            message += `--------------------------------------\n`;
-            message += `*Detail Pesanan:*\n`;
-            message += `• Produk: ${productName}\n`;
-            message += `• Jumlah: ${qty} Pack (${qty * 5} pcs)\n`;
-            message += `• Total Harga Barang: *${totalPriceFormatted}*\n`;
-            message += `--------------------------------------\n`;
-            message += `*Metode Pembayaran:* ${paymentMethod}\n`;
-            message += `*Opsi Pengiriman:* ${shippingMethod}\n`;
-            message += `*Catatan Tambahan:* ${notes}\n\n`;
-            message += `Mohon konfirmasi stok dan rincian ongkir untuk pemesanan saya. Terima kasih!`;
+            const makeWhatsAppUrl = (order, notSaved = false) => {
+                const orderItems = order && Array.isArray(order.items)
+                    ? order.items
+                    : items.map(item => ({
+                        productName: item.productName,
+                        quantity: item.quantity,
+                        unitPrice: item.unitPrice,
+                        total: item.unitPrice * item.quantity
+                    }));
+                const total = order ? Number(order.total) : orderItems.reduce((sum, item) => sum + Number(item.total), 0);
+                const formatCurrency = value => new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    maximumFractionDigits: 0
+                }).format(value);
+                let message = `*PESANAN BARU VIA WEBSITE PD MUJUR JAYA*\n`;
+                if (order) {
+                    message += `*Nomor Pesanan:* ${order.orderNumber}\n`;
+                } else if (notSaved) {
+                    message += `*Catatan:* Pesanan ini belum tersimpan ke database website.\n`;
+                }
+                message += `--------------------------------------\n`;
+                message += `*Kategori Pembeli:* ${buyerType}\n`;
+                message += `*Nama Pemesan:* ${fullName}\n`;
+                message += `*No. HP/WA:* ${phone}\n`;
+                message += `*Email:* ${email || "-"}\n`;
+                message += `*Alamat Pengiriman:* ${address}\n`;
+                message += `--------------------------------------\n`;
+                message += `*Detail Pesanan:*\n`;
+                orderItems.forEach(item => {
+                    message += `• ${item.productName}\n`;
+                    message += `  ${item.quantity} pack × ${formatCurrency(Number(item.unitPrice))} = ${formatCurrency(Number(item.total))}\n`;
+                });
+                message += `• Total jumlah: ${orderItems.reduce((sum, item) => sum + Number(item.quantity), 0)} pack\n`;
+                message += `• Total harga barang: *${formatCurrency(total)}*\n`;
+                message += `--------------------------------------\n`;
+                message += `*Metode Pembayaran:* ${paymentMethod}\n`;
+                message += `*Opsi Pengiriman:* ${shippingMethod}\n`;
+                message += `*Catatan Tambahan:* ${notes || "-"}\n\n`;
+                message += `Mohon konfirmasi stok dan rincian ongkir untuk pemesanan saya. Terima kasih!`;
+                return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            };
 
-            // Encode text for URL
-            const encodedMessage = encodeURIComponent(message);
-            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            const openWhatsApp = url => {
+                if (whatsappTab && !whatsappTab.closed) {
+                    whatsappTab.location.href = url;
+                } else {
+                    window.location.assign(url);
+                }
+            };
 
-            // Open WhatsApp link in new tab
-            window.open(waUrl, '_blank');
+            try {
+                const response = await fetch('api/order.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: fullName,
+                        phone,
+                        email,
+                        address,
+                        buyerType,
+                        items: items.map(item => ({
+                            productCode: item.productCode,
+                            quantity: item.quantity
+                        })),
+                        paymentMethod,
+                        shippingMethod,
+                        notes
+                    })
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'Pesanan gagal disimpan.');
+                }
+
+                openWhatsApp(makeWhatsAppUrl(result));
+            } catch (error) {
+                if (whatsappTab && !whatsappTab.closed) {
+                    whatsappTab.close();
+                }
+
+                const reason = error instanceof Error ? error.message : 'Terjadi kesalahan yang tidak diketahui.';
+                const continueToWhatsApp = window.confirm(
+                    `Pesanan belum tersimpan ke database: ${reason}\n\nBuka WhatsApp untuk mengirim pesanan secara manual?`
+                );
+                if (continueToWhatsApp) {
+                    openWhatsApp(makeWhatsAppUrl(null, true));
+                }
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonText;
+            }
         }
+
+        function addTextElement(parent, tag, className, text) {
+            const element = document.createElement(tag);
+            element.className = className;
+            element.textContent = text;
+            parent.appendChild(element);
+            return element;
+        }
+
+        async function loadWebsiteContent() {
+            try {
+                const response = await fetch('api/content.php');
+                if (!response.ok) {
+                    throw new Error(`Content API returned ${response.status}`);
+                }
+                const content = await response.json();
+
+                if (content.profile) {
+                    const profile = content.profile;
+                    document.getElementById('companyProfileName').textContent =
+                        `Mengenal Lebih Dekat ${profile.nama_perusahaan}`;
+                    document.getElementById('companyProfileTitle').textContent = profile.judul_profil;
+                    document.getElementById('companyProfileDescription').textContent = profile.deskripsi_profil;
+                    document.getElementById('companyVision').textContent = profile.visi;
+                    if (profile.alamat) {
+                        document.getElementById('companyAddress').textContent = profile.alamat;
+                    }
+                    if (profile.telepon) {
+                        document.getElementById('companyPhone').textContent = profile.telepon;
+                        const digits = profile.telepon.replace(/\D/g, '');
+                        if (digits.length >= 8) {
+                            WHATSAPP_NUMBER = digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
+                        }
+                    }
+                    if (profile.email) {
+                        const emailLink = document.getElementById('companyEmail');
+                        emailLink.href = `mailto:${profile.email}`;
+                        emailLink.textContent = profile.email;
+                    }
+
+                    const missionList = document.getElementById('companyMission');
+                    missionList.replaceChildren();
+                    profile.misi.split(/\r?\n/).map(item => item.trim()).filter(Boolean).forEach(item => {
+                        const row = document.createElement('li');
+                        row.className = 'flex items-start gap-2';
+                        const icon = document.createElement('i');
+                        icon.className = 'fa-solid fa-circle-check text-amberbrand-400 mt-1 flex-shrink-0';
+                        const text = document.createElement('span');
+                        text.textContent = item;
+                        row.append(icon, text);
+                        missionList.appendChild(row);
+                    });
+                }
+
+                if (Array.isArray(content.products) && content.products.length) {
+                    const grid = document.getElementById('product-grid');
+                    grid.replaceChildren();
+
+                    content.products.forEach(product => {
+                        const price = Number(product.harga);
+                        const priceText = new Intl.NumberFormat('id-ID', {
+                            style: 'currency',
+                            currency: 'IDR',
+                            maximumFractionDigits: 0
+                        }).format(price);
+
+                        const card = document.createElement('article');
+                        card.className = 'product-card bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 flex flex-col justify-between';
+                        const imageFrame = document.createElement('div');
+                        imageFrame.className = 'relative h-48 overflow-hidden bg-amber-50';
+                        if (product.gambar) {
+                            const image = document.createElement('img');
+                            image.src = product.gambar;
+                            image.alt = product.nama;
+                            image.className = 'w-full h-full object-cover';
+                            imageFrame.appendChild(image);
+                        }
+                        addTextElement(imageFrame, 'span', 'absolute top-3 left-3 bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded-md shadow', product.kategori || 'Produk Pilihan');
+                        const details = document.createElement('div');
+                        details.className = 'p-5';
+                        addTextElement(details, 'div', 'text-xs text-brand-600 font-semibold mb-1', product.kategori || 'Produk');
+                        addTextElement(details, 'h3', 'font-bold text-gray-900 text-lg mb-2', product.nama);
+                        addTextElement(details, 'p', 'text-gray-500 text-xs line-clamp-2 mb-4', product.deskripsi || '');
+                        const top = document.createElement('div');
+                        top.append(imageFrame, details);
+
+                        const bottom = document.createElement('div');
+                        bottom.className = 'px-5 pb-5 pt-0';
+                        const priceRow = document.createElement('div');
+                        priceRow.className = 'flex items-baseline justify-between mb-4';
+                        addTextElement(priceRow, 'span', 'text-xs text-gray-400', 'Harga / Pack');
+                        addTextElement(priceRow, 'span', 'text-lg font-extrabold text-brand-700', priceText);
+                        const button = addTextElement(bottom, 'button', 'w-full bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white font-semibold py-2.5 rounded-xl border border-brand-200 hover:border-transparent transition-all text-sm', 'Pesan Produk');
+                        button.type = 'button';
+                        button.addEventListener('click', () => selectProductToOrder(product.nama));
+                        bottom.insertBefore(priceRow, button);
+                        card.append(top, bottom);
+                        grid.appendChild(card);
+                    });
+                    renderOrderProducts(content.products);
+                }
+
+                if (Array.isArray(content.products) && content.products.length === 0) {
+                    const grid = document.getElementById('product-grid');
+                    const orderList = document.getElementById('orderProductList');
+                    grid.replaceChildren();
+                    addTextElement(grid, 'p', 'col-span-full rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-500', 'Produk belum tersedia.');
+                    orderList.replaceChildren();
+                    addTextElement(orderList, 'p', 'rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-500', 'Belum ada produk yang dapat dipesan.');
+                    document.querySelector('#orderForm button[type="submit"]').disabled = true;
+                    document.getElementById('summaryProductName').textContent = 'Belum ada produk';
+                    document.getElementById('summaryUnitPrice').textContent = '0 jenis';
+                    document.getElementById('summaryQty').textContent = '0 pack';
+                    document.getElementById('summaryTotalPrice').textContent = '—';
+                }
+
+                if (Array.isArray(content.advantages)) {
+                    const grid = document.getElementById('advantages-grid');
+                    grid.replaceChildren();
+                    content.advantages.forEach(item => {
+                        const card = document.createElement('article');
+                        card.className = 'bg-brand-800/60 p-8 rounded-3xl border border-brand-700 hover:border-brand-500 transition-all hover:-translate-y-1';
+                        addTextElement(card, 'div', 'w-14 h-14 bg-amberbrand-500/20 text-amberbrand-400 rounded-2xl flex items-center justify-center text-2xl font-bold mb-6', item.ikon || '✦');
+                        addTextElement(card, 'h3', 'text-xl font-bold mb-3 text-white', item.judul);
+                        addTextElement(card, 'p', 'text-brand-100 text-sm leading-relaxed', item.deskripsi);
+                        grid.appendChild(card);
+                    });
+                }
+
+                if (Array.isArray(content.testimonials)) {
+                    const grid = document.getElementById('testimonials-grid');
+                    grid.replaceChildren();
+                    content.testimonials.forEach(item => {
+                        const card = document.createElement('article');
+                        card.className = 'bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between';
+                        const contentBlock = document.createElement('div');
+                        addTextElement(contentBlock, 'div', 'flex text-amber-400 mb-4 text-sm', '★'.repeat(Math.max(0, Math.min(5, Number(item.rating)))));
+                        addTextElement(contentBlock, 'p', 'text-gray-600 text-sm italic mb-6', `“${item.kutipan}”`);
+                        const attribution = document.createElement('div');
+                        attribution.className = 'flex items-center gap-4 border-t border-gray-100 pt-4';
+                        const initials = item.nama.split(/\s+/).slice(0, 2).map(name => name[0]).join('').toUpperCase();
+                        addTextElement(attribution, 'div', 'w-10 h-10 bg-brand-100 text-brand-700 font-bold rounded-full flex items-center justify-center', initials);
+                        const identity = document.createElement('div');
+                        addTextElement(identity, 'h4', 'font-bold text-gray-900 text-sm', item.nama);
+                        addTextElement(identity, 'p', 'text-xs text-gray-400', item.jabatan || '');
+                        attribution.appendChild(identity);
+                        card.append(contentBlock, attribution);
+                        grid.appendChild(card);
+                    });
+                }
+            } catch (error) {
+                console.error('Konten website gagal dimuat dari database.', error);
+            }
+        }
+
+        loadWebsiteContent();
 
         // Initial Calculation on Page Load
         window.onload = function() {

@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1800" viewBox="0 0 2100 1800" role="img" aria-labelledby="title description">
+  <title id="title">Flowchart Sistem Website dan Penjualan PD Mujur Jaya</title>
+  <desc id="description">Alur website XAMPP, katalog aktif, pemesanan multi-produk, transaksi MySQL, arsip produk, dan pengelolaan status pesanan oleh admin.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#243449"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#dc6a57"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#6579b6"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .title { font-size: 42px; font-weight: 750; fill: #fff; }
+      .subtitle { font-size: 22px; fill: #cbd5e1; }
+      .section { font-size: 20px; font-weight: 750; letter-spacing: 1.5px; fill: #64748b; }
+      .node-title { font-size: 23px; font-weight: 700; fill: #172033; }
+      .node-copy { font-size: 18px; fill: #526174; }
+      .small { font-size: 17px; font-weight: 650; }
+      .line { fill: none; stroke: #64748b; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .data-line { fill: none; stroke: #6579b6; stroke-width: 3; stroke-dasharray: 8 8; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-blue); }
+      .error-line { fill: none; stroke: #dc6a57; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-red); }
+    </style>
+  </defs>
+
+  <rect width="2100" height="1800" fill="url(#background)"/>
+  <circle cx="1900" cy="150" r="220" fill="#d4af37" opacity=".08"/>
+  <circle cx="130" cy="1660" r="240" fill="#14b8a6" opacity=".05"/>
+
+  <rect x="60" y="45" width="1980" height="145" rx="30" fill="url(#header)"/>
+  <rect x="100" y="78" width="11" height="82" rx="5" fill="#d4af37"/>
+  <text x="140" y="112" class="title">FLOWCHART SISTEM WEBSITE &amp; PENJUALAN</text>
+  <text x="142" y="151" class="subtitle">PD MUJUR JAYA  ·  Apache XAMPP → PHP → MySQL → WhatsApp</text>
+  <rect x="1690" y="91" width="285" height="48" rx="24" fill="#fff" opacity=".12"/>
+  <text x="1832" y="122" text-anchor="middle" class="small" fill="#f3d982">VERSI TERBARU</text>
+
+  <rect x="60" y="225" width="570" height="1220" rx="28" fill="#eff6ff" stroke="#cbdcf1" stroke-width="2"/>
+  <rect x="660" y="225" width="750" height="1220" rx="28" fill="#f0fdfa" stroke="#a8d9cf" stroke-width="2"/>
+  <rect x="1440" y="225" width="600" height="1220" rx="28" fill="#f8fafc" stroke="#d7e0e9" stroke-width="2"/>
+
+  <text x="345" y="270" text-anchor="middle" class="section">DATA MYSQL · db_penjualan</text>
+  <text x="1035" y="270" text-anchor="middle" class="section">PELANGGAN &amp; PROSES PEMESANAN</text>
+  <text x="1740" y="270" text-anchor="middle" class="section">PENGELOLAAN ADMIN</text>
+
+  <rect x="95" y="310" width="500" height="170" rx="20" fill="#fff" stroke="#cbdcf1" stroke-width="2" filter="url(#shadow)"/>
+  <text x="125" y="350" class="node-title">Konten website</text>
+  <text x="125" y="387" class="node-copy">profil_perusahaan</text>
+  <text x="125" y="417" class="node-copy">keunggulan · testimoni</text>
+  <text x="125" y="450" class="node-copy">Dibaca oleh API konten publik</text>
+
+  <rect x="95" y="500" width="500" height="170" rx="20" fill="#fff" stroke="#cbdcf1" stroke-width="2" filter="url(#shadow)"/>
+  <text x="125" y="540" class="node-title">Katalog produk</text>
+  <text x="125" y="578" class="node-copy">produk.aktif = 1 → tampil dan bisa dipesan</text>
+  <text x="125" y="608" class="node-copy">produk.aktif = 0 → diarsipkan / tersembunyi</text>
+  <text x="125" y="640" class="node-copy">API pesanan menolak produk yang diarsipkan</text>
+
+  <rect x="95" y="690" width="500" height="225" rx="20" fill="#fff" stroke="#cbdcf1" stroke-width="2" filter="url(#shadow)"/>
+  <text x="125" y="730" class="node-title">Data transaksi</text>
+  <text x="125" y="768" class="node-copy">pelanggan</text>
+  <text x="125" y="798" class="node-copy">penjualan · status · status_pembayaran</text>
+  <text x="125" y="828" class="node-copy">detail_penjualan · produk · jumlah · harga</text>
+  <text x="125" y="872" class="node-copy">Disimpan dalam satu transaksi MySQL</text>
+
+  <rect x="95" y="935" width="500" height="245" rx="20" fill="#fff8e4" stroke="#e9d896" stroke-width="2"/>
+  <text x="125" y="975" class="small" fill="#795e14">ATURAN DATA</text>
+  <text x="125" y="1015" class="node-copy">Produk yang sudah dipesan tidak dihapus</text>
+  <text x="125" y="1045" class="node-copy">permanen; riwayat invoice tetap terlindungi.</text>
+  <text x="125" y="1090" class="node-copy">Status awal pesanan:</text>
+  <text x="125" y="1120" class="node-copy">menunggu_konfirmasi / belum_dibayar</text>
+  <text x="125" y="1155" class="node-copy">Stok tidak otomatis berkurang.</text>
+
+  <rect x="95" y="1200" width="500" height="180" rx="20" fill="#fff" stroke="#d7e0e9" stroke-width="2"/>
+  <text x="125" y="1240" class="small" fill="#485d9a">ALUR HOSTING</text>
+  <text x="125" y="1280" class="node-copy">Website: /mujurjaya/</text>
+  <text x="125" y="1310" class="node-copy">Admin: /mujurjaya/admin.php</text>
+  <text x="125" y="1350" class="node-copy">Tabel tetap berada di MySQL.</text>
+
+  <rect x="790" y="305" width="490" height="62" rx="31" fill="#137c69" filter="url(#shadow)"/>
+  <text x="1035" y="344" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">MULAI</text>
+
+  <path d="M1035 367 V390" class="line"/>
+  <rect x="725" y="395" width="620" height="92" rx="20" fill="#fff" stroke="#d7e0e9" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="765" cy="441" r="23" fill="#e9f4f1"/>
+  <text x="765" y="448" text-anchor="middle" font-size="19" font-weight="700" fill="#137c69">1</text>
+  <text x="805" y="435" class="node-title">Buka website melalui Apache XAMPP</text>
+  <text x="805" y="465" class="node-copy">localhost/mujurjaya/</text>
+
+  <path d="M1035 487 V510" class="line"/>
+  <rect x="725" y="515" width="620" height="106" rx="20" fill="#fff" stroke="#d7e0e9" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="765" cy="568" r="23" fill="#e9f4f1"/>
+  <text x="765" y="575" text-anchor="middle" font-size="19" font-weight="700" fill="#137c69">2</text>
+  <text x="805" y="555" class="node-title">Muat konten dan katalog aktif</text>
+  <text x="805" y="585" class="node-copy">Profil, produk, keunggulan, dan testimoni</text>
+  <text x="805" y="609" class="node-copy">dimuat dari api/content.php</text>
+
+  <path d="M1035 621 V644" class="line"/>
+  <rect x="725" y="649" width="620" height="112" rx="20" fill="#fff" stroke="#d7e0e9" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="765" cy="705" r="23" fill="#e9f4f1"/>
+  <text x="765" y="712" text-anchor="middle" font-size="19" font-weight="700" fill="#137c69">3</text>
+  <text x="805" y="690" class="node-title">Pilih produk dan isi formulir</text>
+  <text x="805" y="720" class="node-copy">Bisa memilih beberapa produk; isi identitas,</text>
+  <text x="805" y="746" class="node-copy">alamat, jumlah, pembayaran, dan pengiriman.</text>
+
+  <path d="M1035 761 V784" class="line"/>
+  <rect x="725" y="789" width="620" height="98" rx="20" fill="#e9f4f1" stroke="#b8ded4" stroke-width="2"/>
+  <text x="1035" y="827" text-anchor="middle" class="node-title">Validasi browser, lalu kirim ke api/order.php</text>
+  <text x="1035" y="857" text-anchor="middle" class="node-copy">Server memvalidasi ulang data dan status produk aktif</text>
+
+  <path d="M1035 887 V910" class="line"/>
+  <rect x="725" y="915" width="620" height="100" rx="20" fill="#fff" stroke="#d7e0e9" stroke-width="2" filter="url(#shadow)"/>
+  <text x="1035" y="953" text-anchor="middle" class="node-title">Baca harga MySQL dan hitung total di server</text>
+  <text x="1035" y="983" text-anchor="middle" class="node-copy">Harga dari formulir tidak dijadikan sumber final</text>
+
+  <path d="M1035 1015 V1038" class="line"/>
+  <rect x="725" y="1043" width="620" height="116" rx="20" fill="#e5eafa" stroke="#c3cbea" stroke-width="2"/>
+  <text x="1035" y="1082" text-anchor="middle" class="node-title">Simpan dalam transaksi MySQL</text>
+  <text x="1035" y="1112" text-anchor="middle" class="node-copy">Upsert pelanggan + penjualan + detail_penjualan</text>
+  <text x="1035" y="1140" text-anchor="middle" class="node-copy">Jika gagal, rollback agar data tidak setengah tersimpan</text>
+
+  <path d="M1035 1159 V1184" class="line"/>
+  <polygon points="1035,1188 1175,1250 1035,1312 895,1250" fill="#fff8e4" stroke="#d4af37" stroke-width="3"/>
+  <text x="1035" y="1243" text-anchor="middle" class="small" fill="#172033">Commit</text>
+  <text x="1035" y="1270" text-anchor="middle" class="small" fill="#172033">berhasil?</text>
+  <text x="1035" y="1300" text-anchor="middle" class="small" fill="#137c69">YA</text>
+
+  <path d="M1035 1312 V1335" class="line"/>
+  <rect x="725" y="1340" width="620" height="84" rx="20" fill="#137c69"/>
+  <text x="1035" y="1375" text-anchor="middle" class="node-title" fill="#fff">Kembalikan nomor pesanan</text>
+  <text x="1035" y="1405" text-anchor="middle" font-size="18" fill="#d7f0e9">Status: menunggu_konfirmasi · pembayaran: belum_dibayar</text>
+
+  <path d="M1035 1424 V1447" class="line"/>
+  <rect x="725" y="1452" width="620" height="78" rx="20" fill="#e8f7ed" stroke="#b9e2c6" stroke-width="2"/>
+  <text x="1035" y="1485" text-anchor="middle" class="node-title">Buka WhatsApp sales untuk konfirmasi</text>
+  <text x="1035" y="1512" text-anchor="middle" class="node-copy">Rincian dan nomor pesanan ikut disertakan</text>
+
+  <path d="M895 1250 H675 V1275 H595" class="error-line"/>
+  <text x="715" y="1236" text-anchor="middle" class="small" fill="#c15f4d">TIDAK</text>
+  <rect x="95" y="1210" width="500" height="170" rx="20" fill="#fff1ed" stroke="#efb0a3" stroke-width="2"/>
+  <text x="345" y="1250" text-anchor="middle" class="node-title" fill="#a84032">Rollback transaksi</text>
+  <text x="345" y="1285" text-anchor="middle" class="node-copy">Pesanan tidak tersimpan; website menampilkan</text>
+  <text x="345" y="1315" text-anchor="middle" class="node-copy">pesan kesalahan dan dapat menawarkan WhatsApp</text>
+  <text x="345" y="1345" text-anchor="middle" class="node-copy">dengan keterangan bahwa pesanan belum tersimpan.</text>
+
+  <rect x="1475" y="310" width="530" height="82" rx="18" fill="#fff" stroke="#d7e0e9" stroke-width="2"/>
+  <text x="1740" y="346" text-anchor="middle" class="node-title">Admin membuka /admin.php</text>
+  <text x="1740" y="374" text-anchor="middle" class="node-copy">Login dengan sesi dan formulir terlindungi</text>
+
+  <path d="M1740 392 V415" class="line"/>
+  <rect x="1475" y="420" width="530" height="76" rx="18" fill="#e9f4f1" stroke="#b8ded4" stroke-width="2"/>
+  <text x="1740" y="466" text-anchor="middle" class="node-title">Dashboard admin</text>
+
+  <path d="M1740 496 V519" class="line"/>
+  <rect x="1475" y="524" width="530" height="132" rx="18" fill="#fff" stroke="#d7e0e9" stroke-width="2"/>
+  <text x="1740" y="562" text-anchor="middle" class="node-title">Kelola konten website</text>
+  <text x="1740" y="594" text-anchor="middle" class="node-copy">Produk · profil · visi-misi</text>
+  <text x="1740" y="624" text-anchor="middle" class="node-copy">Keunggulan · testimoni</text>
+
+  <path d="M1740 656 V679" class="line"/>
+  <rect x="1475" y="684" width="530" height="205" rx="18" fill="#fff8e4" stroke="#e9d896" stroke-width="2"/>
+  <text x="1740" y="722" text-anchor="middle" class="node-title">Arsip produk</text>
+  <text x="1740" y="756" text-anchor="middle" class="node-copy">Arsipkan: hilang dari katalog dan pesanan baru</text>
+  <text x="1740" y="786" text-anchor="middle" class="node-copy">Aktifkan kembali: tampil lagi di katalog</text>
+  <text x="1740" y="826" text-anchor="middle" class="node-copy">Produk ber-riwayat tidak dapat dihapus permanen</text>
+  <text x="1740" y="856" text-anchor="middle" class="node-copy">agar detail invoice lama tetap terjaga</text>
+
+  <path d="M1740 889 V912" class="line"/>
+  <rect x="1475" y="917" width="530" height="150" rx="18" fill="#fff" stroke="#d7e0e9" stroke-width="2"/>
+  <text x="1740" y="955" text-anchor="middle" class="node-title">Menu Pesanan</text>
+  <text x="1740" y="987" text-anchor="middle" class="node-copy">Tinjau item, pelanggan, dan total pesanan</text>
+  <text x="1740" y="1017" text-anchor="middle" class="node-copy">Ubah status pesanan dan pembayaran manual</text>
+  <text x="1740" y="1047" text-anchor="middle" class="node-copy">QRIS otomatis belum terhubung</text>
+
+  <path d="M1740 1067 V1090" class="line"/>
+  <rect x="1475" y="1095" width="530" height="112" rx="18" fill="#e5eafa" stroke="#c3cbea" stroke-width="2"/>
+  <text x="1740" y="1133" text-anchor="middle" class="node-title">Perubahan disimpan ke MySQL</text>
+  <text x="1740" y="1165" text-anchor="middle" class="node-copy">Produk aktif / arsip · status transaksi</text>
+
+  <path d="M725 560 H635 V395 H595" class="data-line"/>
+  <text x="642" y="465" class="small" fill="#485d9a" transform="rotate(-90 642 465)">BACA KONTEN</text>
+  <path d="M725 835 H620 V585 H595" class="data-line"/>
+  <text x="625" y="755" class="small" fill="#485d9a" transform="rotate(-90 625 755)">CEK PRODUK AKTIF</text>
+  <path d="M725 1095 H640 V805 H595" class="data-line"/>
+  <text x="646" y="1020" class="small" fill="#485d9a" transform="rotate(-90 646 1020)">SIMPAN TRANSAKSI</text>
+
+  <rect x="60" y="1570" width="1980" height="170" rx="24" fill="#fff" stroke="#dbe3eb" stroke-width="2"/>
+  <text x="100" y="1615" class="small" fill="#795e14">CATATAN UNTUK LAPORAN</text>
+  <text x="100" y="1650" class="node-copy">Harga dihitung di server; stok tidak otomatis berkurang; pembayaran ditandai lunas oleh admin setelah diverifikasi.</text>
+  <text x="100" y="1682" class="node-copy">Peta web tetap dapat digeser/di-zoom. Tombol “Buka Google Maps” membuka lokasi pada tab baru.</text>
+  <text x="100" y="1714" class="node-copy">Data tabel berada di MySQL; file website berjalan dari C:\xampp\htdocs\mujurjaya.</text>
+
+  <text x="1050" y="1770" text-anchor="middle" font-size="16" fill="#718096">PD Mujur Jaya · Flowchart mengikuti implementasi website terbaru</text>
+</svg>
